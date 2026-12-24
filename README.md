@@ -1,6 +1,6 @@
 # amorcito
 Solo para Nandito, sino eres Nandito no lo abras 
-<img src="foto1.jpg" alt="Descripción de la foto" width="300">
+<img src="landito.jpeg" alt="Descripción de la foto" width="300">
 <!DOCTYPE html>
 <html lang="es">
 <head>
