@@ -24,7 +24,6 @@
       align-items: center;
     }
 
-    /* Contador superior */
     #contador {
       position: fixed;
       top: 20px;
@@ -35,11 +34,10 @@
       text-shadow: 0 0 8px rgba(243, 229, 171, 0.6);
     }
 
-    /* Luna ASCII */
     #luna {
       position: absolute;
-      top: 45px;
-      right: 12%;
+      top: 40px;
+      right: 10%;
       color: #f7e9c4;
       font-size: 10px;
       line-height: 10px;
@@ -49,11 +47,10 @@
       z-index: 2;
     }
 
-    /* Estela de estrellas fugaces */
     #estela {
       position: absolute;
       top: 12%;
-      left: 18%;
+      left: 16%;
       width: 2px;
       height: 58%;
       background: linear-gradient(180deg, rgba(255,240,180,0) 0%, rgba(255,240,180,0.4) 70%, rgba(255,250,210,1) 100%);
@@ -72,7 +69,6 @@
       text-shadow: 0 0 15px #ffe580, 0 0 30px #ffcc33;
     }
 
-    /* Estrellas de fondo */
     .estrella-fondo {
       position: absolute;
       color: #cbd5e1;
@@ -87,7 +83,6 @@
       to { opacity: 0.9; }
     }
 
-    /* Las 5 estrellas interactivas */
     .estrella-interactiva {
       position: absolute;
       color: #fff3b0;
@@ -95,7 +90,7 @@
       cursor: pointer;
       z-index: 15;
       text-shadow: 0 0 12px #ffe066, 0 0 24px #ffb703;
-      transition: transform 0.3s ease, color 0.3s ease;
+      transition: transform 0.3s ease;
       user-select: none;
     }
 
@@ -108,32 +103,28 @@
       text-shadow: 0 0 15px #ffffff, 0 0 30px #ffd166;
     }
 
-    /* Tu foto en lugar de la casita */
-    #contenedor-foto {
+    /* Contenedor donde aparece tu foto en ASCII */
+    #ascii-foto {
       position: absolute;
-      bottom: 24%;
+      bottom: 22%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 4.5px;      /* Tamaño de cada carácter */
+      line-height: 4.5px;    /* Altura de cada línea */
+      letter-spacing: 0.5px;
+      white-space: pre;
       text-align: center;
+      text-shadow: 0 0 2px rgba(255, 255, 255, 0.2);
     }
 
-    #contenedor-foto img {
-      width: 210px;
-      max-width: 70vw;
-      border-radius: 12px;
-      border: 2px solid rgba(247, 233, 196, 0.5);
-      box-shadow: 0 0 25px rgba(255, 230, 150, 0.25), 0 10px 30px rgba(0, 0, 0, 0.8);
-      display: block;
-    }
-
-    /* Pasto ASCII inferior */
     #pasto {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 26%;
+      height: 24%;
       background: #060a0d;
       border-top: 1px solid rgba(100, 150, 110, 0.2);
       color: #1f3d28;
@@ -146,7 +137,6 @@
       padding: 6px;
     }
 
-    /* Ventanita del mensaje al tocar una estrella */
     #modal {
       display: none;
       position: fixed;
@@ -209,29 +199,24 @@
 
   <div id="estela"></div>
 
-  <!-- 5 Estrellas interactivas (puedes cambiar su mensaje abajo en el script) -->
-  <div class="estrella-interactiva" style="top: 28%; left: 25%;" data-id="0">✦</div>
-  <div class="estrella-interactiva" style="top: 22%; left: 50%;" data-id="1">✦</div>
-  <div class="estrella-interactiva" style="top: 40%; left: 74%;" data-id="2">✦</div>
-  <div class="estrella-interactiva" style="top: 48%; left: 48%;" data-id="3">✦</div>
-  <div class="estrella-interactiva" style="top: 32%; left: 68%;" data-id="4">✦</div>
+  <div class="estrella-interactiva" style="top: 25%; left: 25%;" data-id="0">✦</div>
+  <div class="estrella-interactiva" style="top: 18%; left: 50%;" data-id="1">✦</div>
+  <div class="estrella-interactiva" style="top: 38%; left: 78%;" data-id="2">✦</div>
+  <div class="estrella-interactiva" style="top: 44%; left: 22%;" data-id="3">✦</div>
+  <div class="estrella-interactiva" style="top: 28%; left: 72%;" data-id="4">✦</div>
 
-  <!-- Tu foto -->
-  <div id="contenedor-foto">
-    <img src="landito.jpeg" alt="Para Nandito">
-  </div>
+  <!-- Aquí se dibuja landito.jpeg en ASCII -->
+  <pre id="ascii-foto">Cargando...</pre>
 
-  <!-- Pasto ASCII -->
   <div id="pasto"></div>
 
-  <!-- Ventana de mensaje -->
   <div id="modal">
     <p id="texto-mensaje"></p>
     <button onclick="cerrarModal()">Cerrar</button>
   </div>
 
   <script>
-    // Aquí puedes personalizar los 5 mensajes que salen al tocar cada estrella
+    // 1. Personaliza tus 5 mensajes aquí
     const mensajes = [
       "Estrella 1: Gracias por existir y hacer mis días más bonitos.",
       "Estrella 2: Cada momento contigo es mi favorito.",
@@ -245,7 +230,7 @@
     const modal = document.getElementById("modal");
     const textoMensaje = document.getElementById("texto-mensaje");
 
-    // Crear estrellitas de fondo
+    // 2. Estrellas de fondo
     for (let i = 0; i < 65; i++) {
       const s = document.createElement("div");
       s.className = "estrella-fondo";
@@ -256,19 +241,56 @@
       document.body.appendChild(s);
     }
 
-    // Generar pasto ASCII
+    // 3. Pasto ASCII
     const pastoEl = document.getElementById("pasto");
-    const caracteres = ["/", "\\", "|", ",", ".", " ", " "];
+    const caracteresPasto = ["/", "\\", "|", ",", ".", " ", " "];
     let pastoTexto = "";
     for (let fila = 0; fila < 18; fila++) {
       for (let col = 0; col < 180; col++) {
-        pastoTexto += caracteres[Math.floor(Math.random() * caracteres.length)];
+        pastoTexto += caracteresPasto[Math.floor(Math.random() * caracteresPasto.length)];
       }
       pastoTexto += "\n";
     }
     pastoEl.textContent = pastoTexto;
 
-    // Interacción con las 5 estrellas
+    // 4. Convertir landito.jpeg a ASCII automáticamente
+    const asciiEl = document.getElementById("ascii-foto");
+    const img = new Image();
+    img.src = "landito.jpeg";
+    img.onload = function () {
+      const ancho = 85; // Número de letras de ancho (puedes subirlo a 100 para más detalle)
+      const proporcion = img.height / img.width;
+      const alto = Math.floor(ancho * proporcion * 0.55);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = ancho;
+      canvas.height = alto;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, ancho, alto);
+
+      const datos = ctx.getImageData(0, 0, ancho, alto).data;
+      const simbolos = " .:-=+*#%@";
+      let htmlAscii = "";
+
+      for (let y = 0; y < alto; y++) {
+        for (let x = 0; x < ancho; x++) {
+          const i = (y * ancho + x) * 4;
+          const r = datos[i];
+          const g = datos[i + 1];
+          const b = datos[i + 2];
+          const brillo = (r + g + b) / 3;
+          const idx = Math.floor((brillo / 255) * (simbolos.length - 1));
+          const char = simbolos[idx];
+
+          // Dibuja cada letra con el color original de tu foto
+          htmlAscii += `<span style="color: rgb(${r},${g},${b})">${char}</span>`;
+        }
+        htmlAscii += "\n";
+      }
+      asciiEl.innerHTML = htmlAscii;
+    };
+
+    // 5. Interacción de las 5 estrellas
     document.querySelectorAll(".estrella-interactiva").forEach(estrella => {
       estrella.addEventListener("click", () => {
         const id = estrella.getAttribute("data-id");
